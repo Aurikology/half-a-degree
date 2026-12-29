@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Half a Degree: why heat can stop a damaged nerve</title>
+<meta name="description" content="A working model of a nerve fibre. Strip some myelin, warm it by half a degree, and watch the signal stop.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23241a2e'/><path d='M1 8h5M10 8h5' stroke='%23f3c6a5' stroke-width='5'/><path d='M6 8h4' stroke='%23ff7a45' stroke-width='1.5'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header><b>Half a Degree</b></header>
+  <h1 id="headline" aria-live="polite">Working it out…</h1>
+  <p class="lead">Some people with multiple sclerosis find that a hot bath or a warm day blurs their sight or weakens their legs, until they cool down. This is a working model of one nerve fibre that shows how so little heat can do that.</p>
+
+  <figure><canvas id="fibre" role="img" aria-label="A nerve signal travelling left to right along a fibre"></canvas>
+    <figcaption id="caption"></figcaption></figure>
+
+  <section class="controls">
+    <label class="slide"><span>Temperature <output id="tempOut"></output></span><input id="temp" type="range" min="33" max="41" step="0.1"></label>
+    <label class="slide"><span>Myelin left on the damaged part <output id="leftOut"></output></span><input id="left" type="range" min="3" max="100" step="1"></label>
+    <div class="pair">
+      <label>Damaged stretches<select id="count"><option value="1">1</option><option value="2">2 in a row</option><option value="3">3 in a row</option></select></label>
+      <label class="tick"><input id="drug" type="checkbox"> Block half the potassium channels</label>
+    </div>
+    <div class="presets"><button data-t="37" data-l="100">Healthy</button><button data-t="37" data-l="10">Damaged, 37.0°</button><button data-t="37.5" data-l="10">Damaged, 37.5°</button><button id="again" class="solid">Send another signal</button></div>
+  </section>
+
+  <section>
+    <h2>The warmest each fibre can take</h2>
+    <p>Each line is the temperature where the signal stops getting through. Above it, the fibre is blocked. As myelin is lost, the line drops through body temperature.</p>
+    <div id="chart" class="chart"></div>
+  </section>
+
+  <section class="text">
+    <h2>What is going on</h2>
+    <p>Myelin is the insulation around a nerve fibre. A signal jumps between the gaps in it, and each gap has to pass on enough charge to set off the next one. A healthy fibre has plenty to spare.</p>
+    <p>Where myelin is thin, charge leaks away and more is needed to fill the fibre's wall. The next gap gets barely enough. Warmth makes the channels at each gap open and shut faster, so each pulse is shorter and carries less charge. In a healthy fibre you'd never notice. In a damaged one, half a degree can be the difference.</p>
+    <p>Blocking potassium channels makes the pulse last longer. In this model, blocking half of them raises the limit by about 0.7 °C for one stretch with 10% of its myelin. A potassium channel blocker, dalfampridine, is prescribed to help people with MS walk.</p>
+
+    <h2>Does it match real nerves?</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Measured in nerves</th><th>This model</th></tr></thead>
+      <tbody>
+        <tr><td>Rises of 0.5 °C, within the normal body range, reversibly blocked demyelinated rat fibres (<a href="https://jamanetwork.com/journals/jamaneurology/article-abstract/572076">Rasminsky, 1973</a>)</td><td>With 10% of the myelin left on one stretch, the signal passes at 37.0 °C and stops at 37.5 °C</td></tr>
+        <tr><td>Less damaged stretches got faster with heat, as healthy ones do (same study)</td><td>From 33 to 37 °C, crossing gets about 7% faster with half the myelin left. With 10% left it gets about 30% slower</td></tr>
+      </tbody></table></div>
+
+    <h2>How sure is it?</h2>
+    <p>The pattern is solid, but the exact temperatures are not. I changed the uncertain constants one at a time: how strongly heat speeds the channels, the myelin's capacitance, and the spacing between gaps. Damage lowered the limit every time, by more than 5 °C, but the limit for a given fibre moved by as much as 10 °C.</p>
+    <p>The gaps use the classic Frankenhaeuser-Huxley equations, measured in toad nerve at 20 °C and scaled up to body temperature. So this explains why heat matters. It can't predict what will happen to a person, and it isn't medical advice.</p>
+
+    <h2>Sources</h2>
+    <ul>
+      <li>Frankenhaeuser and Huxley (1964), the equations for the gaps. Constants and temperature scaling (Q10 of 3) as in the <a href="https://github.com/ModelDBRepository/51022/blob/master/fh.mod">NEURON version on ModelDB</a>.</li>
+      <li>Rasminsky (1973), <a href="https://pubmed.ncbi.nlm.nih.gov/4696011/">The effects of temperature on conduction in demyelinated single nerve fibers</a>.</li>
+      <li>Schauf and Davis (1974), <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC494594/">Impulse conduction in multiple sclerosis</a>, an earlier model of the same effect. I could only read about it, not the full paper, so its numbers aren't used here.</li>
+      <li><a href="https://www.statpearls.com/point-of-care/30727">Uhthoff phenomenon</a>, StatPearls, on the symptom itself.</li>
+      <li>Myelin capacitance and leak are round textbook-style values for a 14 µm frog fibre, and are my assumption.</li>
+    </ul>
+    <p><a href="https://github.com/Aurikology/half-a-degree">Code and tests</a></p>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

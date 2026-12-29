@@ -1,0 +1,24 @@
+:root{--bg:#fbf6f1;--ink:#241a2e;--soft:#6a5f73;--line:#e2d6cc;--dark:#241a2e;--hot:#d9481c;--ok:#1d7f74}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.55 Figtree,"Segoe UI",sans-serif}
+main{max-width:1000px;margin:auto;padding:22px 24px 60px}
+header b{font-weight:700;font-size:20px}
+h1{font-weight:700;font-size:clamp(30px,5vw,54px);line-height:1.08;letter-spacing:-.025em;margin:36px 0 16px;min-height:2.16em;text-wrap:balance}
+h1 em{font-style:normal;color:var(--hot)}h1 em.ok{color:var(--ok)}
+h2{font-weight:700;font-size:25px;line-height:1.2;margin:44px 0 10px}
+p,li{max-width:66ch}p{margin:0 0 14px}.lead{color:var(--soft)}li{margin-bottom:8px}ul{padding-left:20px}
+figure{margin:26px 0 24px}canvas{display:block;width:100%;height:300px;background:var(--dark);border-radius:8px}
+figcaption{color:var(--soft);font-size:16px;margin-top:10px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:22px 48px}
+label{color:var(--soft);font-size:16px}.slide span{display:flex;justify-content:space-between}.slide output{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:30px;accent-color:var(--hot);margin:2px 0 0}
+.pair,.presets{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end}
+select,button{font:inherit;color:var(--ink);background:#fff;border:1px solid #b9abb0;border-radius:6px;height:44px;padding:0 14px}
+select{display:block;margin-top:4px}button{cursor:pointer}button:hover{border-color:var(--ink)}.presets{gap:8px}.presets button{font-size:16px;padding:0 12px}
+button.solid{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tick{display:flex;gap:9px;align-items:center;height:44px;color:var(--ink)}.tick input{width:19px;height:19px;accent-color:var(--hot)}
+:focus-visible{outline:3px solid #3b82c4;outline-offset:2px}
+.chart svg{display:block;width:100%;height:auto}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th{font-size:16px;text-align:left;color:var(--soft);font-weight:600}
+th,td{padding:12px 28px 12px 0;border-bottom:1px solid var(--line);vertical-align:top;width:50%}a{color:inherit;text-underline-offset:3px}
+@media(max-width:720px){main{padding:16px 16px 40px}.controls{grid-template-columns:1fr}canvas{height:240px}.presets button{flex:1 1 40%}h1{margin-top:24px;min-height:3.24em}th,td{padding-right:14px;font-size:16px}}
